@@ -18,9 +18,11 @@ const billRoutes     = require('./routes/bills');
 const analyticsRoutes = require('./routes/analytics');
 const visionRoutes   = require('./routes/vision');
 
-// Ensure logs directory
-const logDir = path.join(__dirname, '../logs');
-if (!fs.existsSync(logDir)) fs.mkdirSync(logDir, { recursive: true });
+// Ensure logs directory (skipped on read-only serverless filesystems)
+if (!process.env.VERCEL) {
+  const logDir = path.join(__dirname, '../logs');
+  if (!fs.existsSync(logDir)) fs.mkdirSync(logDir, { recursive: true });
+}
 
 const app = express();
 app.set('trust proxy', 1);
@@ -55,6 +57,34 @@ if (process.env.NODE_ENV !== 'test') {
 app.use('/api', rateLimit({ windowMs:15*60*1000, max:500, standardHeaders:true, legacyHeaders:false,
   message:{error:'Too many requests'}, skip: req => req.path==='/health' }));
 app.use('/api/auth', rateLimit({ windowMs:15*60*1000, max:20, message:{error:'Too many auth attempts'} }));
+
+// Ensure MongoDB connection in serverless environments
+let dbConnectPromise = null;
+async function ensureDB() {
+  if (mongoose.connection.readyState === 1) return;
+  if (!process.env.MONGODB_URI) return;
+  if (!dbConnectPromise) {
+    dbConnectPromise = mongoose
+      .connect(process.env.MONGODB_URI, {
+        serverSelectionTimeoutMS: 5000,
+        socketTimeoutMS: 45000,
+        maxPoolSize: 10,
+        minPoolSize: 1,
+      })
+      .catch((err) => {
+        dbConnectPromise = null;
+        logger.error(`DB connection error: ${err.message}`);
+      });
+  }
+  await dbConnectPromise;
+}
+
+if (process.env.VERCEL) {
+  app.use(async (req, res, next) => {
+    await ensureDB();
+    next();
+  });
+}
 
 // Routes
 app.use('/api/auth',       authRoutes);
@@ -103,7 +133,7 @@ function shutdown(sig) {
 }
 
 const PORT = parseInt(process.env.PORT||'4000',10);
-if (process.env.NODE_ENV !== 'test') {
+if (process.env.NODE_ENV !== 'test' && !process.env.VERCEL) {
   connectDB().then(() => {
     //server = app.listen(PORT, () => logger.info(`Server on :${PORT} [${process.env.NODE_ENV||'dev'}]`));
     server = app.listen(PORT, '0.0.0.0', () => {
