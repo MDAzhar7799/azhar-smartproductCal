@@ -63,29 +63,29 @@ SmartShop utilizes a simplified, high-efficiency **Single Gateway** multi-contai
 ```
                   ┌──────────────────────────────────────────────┐
                   │              User Web Browser                │
+                  │  • React SPA + On-Device Computer Vision     │
+                  │    (TensorFlow.js MobileNetV3 + KNN / IDB)   │
                   └──────────────────────┬───────────────────────┘
-                                         │ (Port 80)
+                                         │ (Port 80 / HTTPS)
                                          ▼
                   ┌──────────────────────────────────────────────┐
                   │         smartshop-frontend (Nginx)           │
                   ├──────────────────────┬───────────────────────┤
-                  │                      │                       │
-                  │  (Static HTML/JS/CSS)│  (Proxy /api/* requests)
-                  │  └─→ Serves locally  │  └─→ Forward to Backend
+                  │  (Static HTML/JS/CSS)│  (Proxy /api/*)       │
+                  │  └─→ Serves locally  │  └─→ Forward to API   │
                   └──────────────────────┼───────────────────────┘
                                          │ (smartshop-network:4000)
                                          ▼
                   ┌──────────────────────────────────────────────┐
                   │           smartshop-backend (Node)           │
                   ├──────────────────────┬───────────────────────┤
-                  │                      │                       │
-                  │                      │  (Queries & Updates)  │
-                  │                      └─→ Database            │
-                  └──────────────────────┬───────────────────────┘
-                                         │ (smartshop-network:27017)
+                  │  REST API & Auth     │  LangChain + RAG      │
+                  │  (Products & Bills)  │  └─→ Google Gemini    │
+                  └──────────────────────┼───────────────────────┘
+                                         │ (smartshop-network:27017 / Atlas)
                                          ▼
                   ┌──────────────────────────────────────────────┐
-                  │            smartshop-mongo (MongoDB)         │
+                  │       smartshop-mongo (MongoDB / Atlas)      │
                   └──────────────────────────────────────────────┘
 ```
 
