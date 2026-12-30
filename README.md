@@ -9,8 +9,8 @@ SmartShop is a full-stack, mobile-first billing and inventory platform built wit
 
 ## 🌐 Live Deployment (Vercel)
 
-- **Live App (Frontend):** https://azhar-smartproductcal.vercel.app
-- **Backend API:** https://azhar-smartproductcal-api.vercel.app
+- **Live App : https://azhar-smartproductcal.vercel.app
+
 
 ---
 
