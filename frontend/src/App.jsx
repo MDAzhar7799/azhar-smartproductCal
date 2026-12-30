@@ -11,6 +11,7 @@ const Analytics  = lazy(() => import('./pages/Analytics'));
 const TrainModel = lazy(() => import('./pages/TrainModel'));
 const Scanner    = lazy(() => import('./pages/Scanner'));
 const BillPage   = lazy(() => import('./pages/BillPage'));
+const Assistant  = lazy(() => import('./pages/Assistant'));
 
 function PageLoader() {
   return (
@@ -41,6 +42,7 @@ export default function App() {
           <Route path="/dashboard" element={<PrivateRoute><Dashboard /></PrivateRoute>} />
           <Route path="/analytics" element={<PrivateRoute><Analytics /></PrivateRoute>} />
           <Route path="/train"     element={<PrivateRoute><TrainModel /></PrivateRoute>} />
+          <Route path="/assistant" element={<PrivateRoute><Assistant /></PrivateRoute>} />
           <Route path="/scan"      element={<Scanner />} />
           <Route path="/bill/:billId" element={<BillPage />} />
           <Route path="*"          element={<Navigate to="/" replace />} />

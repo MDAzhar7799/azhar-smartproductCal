@@ -5,6 +5,7 @@ const NAV = [
   { icon: '🏠', label: 'Home', path: '/dashboard' },
   { icon: '📊', label: 'Analytics', path: '/analytics' },
   { icon: '🧠', label: 'Train AI', path: '/train' },
+  { icon: '✨', label: 'AI Chat', path: '/assistant' },
 ];
 
 export default function BottomNav() {

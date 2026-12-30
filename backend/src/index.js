@@ -17,6 +17,7 @@ const productRoutes  = require('./routes/products');
 const billRoutes     = require('./routes/bills');
 const analyticsRoutes = require('./routes/analytics');
 const visionRoutes   = require('./routes/vision');
+const aiRoutes       = require('./routes/ai');
 
 // Ensure logs directory (skipped on read-only serverless filesystems)
 if (!process.env.VERCEL) {
@@ -93,6 +94,7 @@ app.use('/api/products',   productRoutes);
 app.use('/api/bills',      billRoutes);
 app.use('/api/analytics',  analyticsRoutes);
 app.use('/api/vision',     visionRoutes);
+app.use('/api/ai',         aiRoutes);
 
 // Health
 app.get('/health', (req,res) => res.json({
