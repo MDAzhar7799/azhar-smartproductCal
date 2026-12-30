@@ -1,8 +1,11 @@
-# SmartShop — Production-Ready Auto Shop Bill Calculator (with Docker Deployment)
+# SmartShop — AI-Powered Auto Shop Billing System (Computer Vision, LangChain RAG, MongoDB & Docker)
 
-SmartShop is a mobile-first, high-performance billing system featuring **on-device AI vision**, UPI payments, and real-time analytics. Designed for auto repair shops and spare parts dealers, all image classification and neural inference run 100% inside the browser using TensorFlow.js and IndexedDB—ensuring absolute privacy with zero image data leaving the device.
+SmartShop is a full-stack, mobile-first billing and inventory platform built with **On-Device Machine Learning & Computer Vision** (TensorFlow.js MobileNetV3 + KNN), an **LLM + RAG AI Assistant** (LangChain + Google Gemini), **MongoDB / MongoDB Atlas** for cloud persistence, and **Docker / Vercel** for deployment.
 
-This repository is equipped with a **production-grade, fully containerized Docker architecture** designed for quick, robust local deployment or VPS hosting.
+### Core Pillars
+1. **Machine Learning & Computer Vision (On-Device):** Camera-based spare parts recognition running 100% in the browser using **TensorFlow.js** (`MobileNetV3-Small` CNN embeddings + **KNN** cosine similarity) and **IndexedDB**.
+2. **LLM + RAG + LangChain (AI Assistant):** Context-aware shop assistant (`POST /api/ai/chat`) powered by **LangChain** and **Google Gemini (`gemini-2.5-flash`)** that retrieves live inventory, stock, and billing records from MongoDB.
+3. **MongoDB & Cloud/Docker Deployment:** Powered by **MongoDB Atlas** (with Mongoose ODM) and deployable both serverless on **Vercel** and containerized via **Docker Compose + Nginx**.
 
 ## 🌐 Live Deployment (Vercel)
 
