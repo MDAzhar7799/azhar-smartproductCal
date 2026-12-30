@@ -128,7 +128,7 @@ router.post('/chat', auth, async (req, res, next) => {
 
     const llm = new ChatGoogleGenerativeAI({
       apiKey,
-      model: process.env.GEMINI_MODEL || 'gemini-2.0-flash',
+      model: process.env.GEMINI_MODEL || 'gemini-3.8-flash',
       temperature: 0.3,
     });
 
@@ -138,7 +138,7 @@ router.post('/chat', auth, async (req, res, next) => {
     res.json({
       reply,
       sources: retrievedDocs.map((d) => d.metadata),
-      model: process.env.GEMINI_MODEL || 'gemini-2.0-flash',
+      model: process.env.GEMINI_MODEL || 'gemini-3.8-flash',
     });
   } catch (err) {
     logger.error(`AI chat error: ${err.message}`);
