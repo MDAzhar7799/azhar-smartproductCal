@@ -4,6 +4,11 @@ SmartShop is a mobile-first, high-performance billing system featuring **on-devi
 
 This repository is equipped with a **production-grade, fully containerized Docker architecture** designed for quick, robust local deployment or VPS hosting.
 
+## 🌐 Live Deployment (Vercel)
+
+- **Live App (Frontend):** https://azhar-smartproductcal.vercel.app
+- **Backend API:** https://azhar-smartproductcal-api.vercel.app
+
 ---
 
 ## 📂 Unified Architecture Overview
