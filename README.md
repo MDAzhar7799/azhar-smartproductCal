@@ -11,6 +11,51 @@ This repository is equipped with a **production-grade, fully containerized Docke
 
 ---
 
+## 🤖 AI Architecture (Computer Vision + LLM + RAG + LangChain)
+
+- **On-Device Computer Vision:** [frontend/src/utils/visionEngine.js](frontend/src/utils/visionEngine.js) uses **TensorFlow.js** (`MobileNetV3-Small` CNN feature extractor + **KNN** cosine-similarity classifier) stored in browser **IndexedDB** for instant camera product scanning.
+- **LangChain + Gemini RAG Assistant:** [backend/src/routes/ai.js](backend/src/routes/ai.js) + [frontend/src/pages/Assistant.jsx](frontend/src/pages/Assistant.jsx) (`POST /api/ai/chat`) indexes live shop **Products**, **Bills**, and **Revenue** from **MongoDB Atlas** into LangChain `Document`s, retrieves relevant context (RAG), and generates grounded answers using **Google Gemini (`gemini-2.5-flash`)** via `@langchain/google-genai`.
+
+---
+
+## 📁 Project Structure
+
+```text
+smartshop_vision-main/
+├── backend/
+│   ├── src/
+│   │   ├── middleware/       # JWT auth, validation, errorHandler
+│   │   ├── models/           # Mongoose models (Shopkeeper, Product, Bill, VisionModel)
+│   │   ├── routes/           # REST APIs (auth, shop, products, bills, analytics, vision, ai)
+│   │   ├── utils/            # Winston logger, Cloudinary, DB seed
+│   │   └── index.js          # Express app (local/Docker & Vercel serverless)
+│   ├── tests/                # Jest + Supertest API tests
+│   ├── Dockerfile
+│   ├── vercel.json           # Vercel serverless routing
+│   └── package.json
+├── frontend/
+│   ├── public/               # PWA manifest & SVG icons
+│   ├── src/
+│   │   ├── components/       # BottomNav, ErrorBoundary, ModelLoader, OfflineBanner, QRCodeDisplay
+│   │   ├── context/          # AuthContext, CartContext
+│   │   ├── hooks/            # useCamera, useVision
+│   │   ├── pages/            # Landing, Login, Register, Dashboard, Analytics, TrainModel, Scanner, BillPage, Assistant
+│   │   ├── utils/            # api (Axios), visionEngine (TF.js), billPDF (jsPDF)
+│   │   ├── App.jsx
+│   │   └── main.jsx
+│   ├── Dockerfile
+│   ├── vercel.json           # SPA rewrite rules for Vercel
+│   ├── vite.config.js
+│   └── package.json
+├── docker-compose.yml
+├── nginx.conf
+├── start-docker.sh
+├── cleanup-docker.sh
+└── README.md
+```
+
+---
+
 ## 📂 Unified Architecture Overview
 
 SmartShop utilizes a simplified, high-efficiency **Single Gateway** multi-container setup. Instead of running a redundant external Nginx proxy, the Frontend container itself acts as the entrypoint reverse-proxy—handling static asset serving, client-side SPA routing, and API request forwarding.
